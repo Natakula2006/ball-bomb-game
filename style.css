@@ -1,0 +1,351 @@
+/* Reset and base styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Arial', sans-serif;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+}
+
+/* Game container */
+.game-container {
+    width: 100%;
+    max-width: 800px;
+    height: 100vh;
+    max-height: 600px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 20px;
+    backdrop-filter: blur(10px);
+    box-shadow: 0 25px 45px rgba(0, 0, 0, 0.2);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+/* Header */
+.game-header {
+    background: rgba(255, 255, 255, 0.2);
+    padding: 20px;
+    text-align: center;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+.game-header h1 {
+    color: white;
+    font-size: 2.5em;
+    margin-bottom: 10px;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+.game-stats {
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    color: white;
+    font-size: 1.2em;
+    font-weight: bold;
+}
+
+.score-display, .time-display {
+    background: rgba(255, 255, 255, 0.2);
+    padding: 8px 16px;
+    border-radius: 25px;
+    backdrop-filter: blur(5px);
+}
+
+/* Game area */
+.game-area {
+    flex: 1;
+    position: relative;
+    overflow: hidden;
+}
+
+.game-canvas {
+    width: 100%;
+    height: 100%;
+    position: relative;
+    background: linear-gradient(180deg, #87CEEB 0%, #E0F6FF 50%, #C0E0FF 100%);
+}
+
+/* Container (basket) */
+.container {
+    position: absolute;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100px;
+    height: 60px;
+    background: linear-gradient(135deg, #8B4513 0%, #D2691E 100%);
+    border: 3px solid #654321;
+    border-radius: 10px 10px 50% 50%;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+    transition: left 0.1s ease-out;
+    z-index: 10;
+}
+
+.container::before {
+    content: '';
+    position: absolute;
+    top: -3px;
+    left: -3px;
+    right: -3px;
+    height: 10px;
+    background: #654321;
+    border-radius: 5px 5px 0 0;
+}
+
+/* Falling objects */
+.falling-object {
+    position: absolute;
+    border-radius: 50%;
+    transition: none;
+    z-index: 5;
+}
+
+.ball-small {
+    width: 20px;
+    height: 20px;
+    background: radial-gradient(circle at 30% 30%, #FFD700, #FFA500);
+    box-shadow: 0 2px 8px rgba(255, 165, 0, 0.5);
+}
+
+.ball-medium {
+    width: 35px;
+    height: 35px;
+    background: radial-gradient(circle at 30% 30%, #4169E1, #1E90FF);
+    box-shadow: 0 3px 12px rgba(30, 144, 255, 0.5);
+}
+
+.ball-large {
+    width: 50px;
+    height: 50px;
+    background: radial-gradient(circle at 30% 30%, #32CD32, #228B22);
+    box-shadow: 0 4px 16px rgba(34, 139, 34, 0.5);
+}
+
+.bomb {
+    width: 40px;
+    height: 40px;
+    background: radial-gradient(circle at 30% 30%, #2C2C2C, #000000);
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.5);
+    position: relative;
+}
+
+.bomb::before {
+    content: '💣';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 24px;
+}
+
+.bomb::after {
+    content: '';
+    position: absolute;
+    top: -8px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 3px;
+    height: 8px;
+    background: #8B4513;
+}
+
+/* Game screens */
+.game-screen {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    background: rgba(0, 0, 0, 0.8);
+    color: white;
+    text-align: center;
+    padding: 40px;
+    z-index: 100;
+    backdrop-filter: blur(5px);
+}
+
+.game-screen.hidden {
+    display: none;
+}
+
+.game-screen h2 {
+    font-size: 3em;
+    margin-bottom: 20px;
+    text-shadow: 3px 3px 6px rgba(0, 0, 0, 0.5);
+}
+
+.game-screen p {
+    font-size: 1.3em;
+    margin-bottom: 30px;
+    opacity: 0.9;
+}
+
+.instructions {
+    list-style: none;
+    margin-bottom: 30px;
+    text-align: left;
+    max-width: 300px;
+}
+
+.instructions li {
+    margin-bottom: 10px;
+    padding-left: 20px;
+    position: relative;
+}
+
+.instructions li::before {
+    content: '▸';
+    position: absolute;
+    left: 0;
+    color: #FFD700;
+}
+
+.game-btn {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    border: none;
+    padding: 15px 40px;
+    font-size: 1.2em;
+    font-weight: bold;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.game-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(102, 126, 234, 0.6);
+}
+
+.game-btn:active {
+    transform: translateY(0);
+}
+
+/* Explosion animation */
+@keyframes explosion {
+    0% {
+        transform: scale(1);
+        opacity: 1;
+    }
+    50% {
+        transform: scale(1.5);
+        opacity: 0.8;
+    }
+    100% {
+        transform: scale(2);
+        opacity: 0;
+    }
+}
+
+.explosion {
+    animation: explosion 0.5s ease-out forwards;
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+    .game-container {
+        max-width: 95vw;
+        max-height: 90vh;
+        border-radius: 15px;
+    }
+
+    .game-header h1 {
+        font-size: 2em;
+    }
+
+    .game-stats {
+        gap: 20px;
+        font-size: 1em;
+    }
+
+    .container {
+        width: 80px;
+        height: 50px;
+    }
+
+    .game-screen h2 {
+        font-size: 2em;
+    }
+
+    .game-screen p {
+        font-size: 1.1em;
+    }
+
+    .instructions {
+        font-size: 0.9em;
+    }
+}
+
+@media (max-width: 480px) {
+    .game-header {
+        padding: 15px;
+    }
+
+    .game-header h1 {
+        font-size: 1.5em;
+    }
+
+    .game-stats {
+        gap: 15px;
+        font-size: 0.9em;
+    }
+
+    .container {
+        width: 60px;
+        height: 40px;
+    }
+
+    .ball-small {
+        width: 15px;
+        height: 15px;
+    }
+
+    .ball-medium {
+        width: 25px;
+        height: 25px;
+    }
+
+    .ball-large {
+        width: 35px;
+        height: 35px;
+    }
+
+    .bomb {
+        width: 30px;
+        height: 30px;
+    }
+
+    .bomb::before {
+        font-size: 18px;
+    }
+
+    .game-screen {
+        padding: 20px;
+    }
+
+    .game-screen h2 {
+        font-size: 1.8em;
+    }
+
+    .game-btn {
+        padding: 12px 30px;
+        font-size: 1em;
+    }
+}

@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Balls and Bombs Game</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="game-container">
+        <header class="game-header">
+            <h1>Balls & Bombs</h1>
+            <div class="game-stats">
+                <div class="score-display">
+                    <span>Score: </span>
+                    <span id="score">0</span>
+                </div>
+                <div class="time-display">
+                    <span>Time: </span>
+                    <span id="time">60</span>s
+                </div>
+            </div>
+        </header>
+
+        <main class="game-area">
+            <div id="gameCanvas" class="game-canvas">
+                <div id="container" class="container"></div>
+                <!-- Falling objects will be added dynamically -->
+            </div>
+
+            <div id="startScreen" class="game-screen start-screen">
+                <h2>Balls & Bombs Game</h2>
+                <p>Catch the balls and avoid the bombs!</p>
+                <ul class="instructions">
+                    <li>Use ← → arrow keys to move</li>
+                    <li>Small balls = 10 points</li>
+                    <li>Medium balls = 20 points</li>
+                    <li>Large balls = 50 points</li>
+                    <li>Avoid bombs or game over!</li>
+                </ul>
+                <button id="startBtn" class="game-btn">Start Game</button>
+            </div>
+
+            <div id="gameOverScreen" class="game-screen game-over-screen hidden">
+                <h2 id="gameOverTitle">Game Over!</h2>
+                <p id="finalScore">Final Score: 0</p>
+                <button id="restartBtn" class="game-btn">Play Again</button>
+            </div>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
